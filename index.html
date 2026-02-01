@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1, maximum-scale=1, user-scalable=no" />
+<title>POLASH 1X LEADER - TOP LEFT BTN</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  @keyframes borderRotate { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+  body { background: #000; margin: 0; overflow: hidden; font-family: 'Segoe UI', 'JetBrains Mono', sans-serif; height: 100%; width: 100%; }
+  
+  /* Login Section */
+  #login-section { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; z-index: 2000000; display: flex; justify-content: center; align-items: center; }
+  #loginBox { position: relative; width: 200px; height: 280px; background: #050505; border-radius: 15px; display: flex; justify-content: center; align-items: center; overflow: hidden; box-shadow: 0 0 20px rgba(255, 0, 0, 0.6); }
+  #loginBox::before { content: ''; position: absolute; width: 250%; height: 250%; background: conic-gradient(from 0deg, transparent, #ff0000, transparent, #ff0000, transparent); animation: borderRotate 3s linear infinite; }
+  .inner-login { position: absolute; inset: 3px; background: #0d0d0d; border-radius: 12px; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 12px; text-align: center; overflow: hidden; }
+  #particles-js { position: absolute; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+  .content-wrapper { position: relative; z-index: 10; width: 100%; }
+  .logo-circle { width: 45px; height: 45px; border-radius: 50%; border: 2px solid #ff0000; margin: 0 auto 10px; box-shadow: 0 0 10px #ff0000; overflow: hidden; }
+  .logo-circle img { width: 100%; height: 100%; object-fit: cover; }
+  .login-title { color: #ff0000; font-size: 8px; font-weight: bold; text-transform: uppercase; margin-bottom: 10px; letter-spacing: 0.5px; text-shadow: 0 0 5px #ff0000; }
+  #pwd { width: 85%; padding: 7px; background: #1a1a1a; border: 1px solid #ff0000; border-radius: 8px; color: #fff; text-align: center; font-size: 10px; margin-bottom: 5px; outline: none; }
+  #msg { font-size: 7px; margin-bottom: 5px; height: 8px; font-weight: bold; }
+  .btn { width: 95%; padding: 8px 0; border-radius: 8px; border: none; font-weight: bold; cursor: pointer; font-size: 9px; text-transform: uppercase; margin-bottom: 6px; color: white; text-decoration: none; display: inline-block; text-align: center; }
+  .login-btn { background: linear-gradient(to right, #800000, #ff0000); }
+  .telegram-btn-login { background: linear-gradient(to right, #0088cc, #005577); border: 1px solid rgba(255, 255, 255, 0.2); color: #fff; }
+
+  /* Prediction Interface */
+  #mainInterface { display: none; }
+  #site-container { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; }
+  iframe { width: 100%; height: 100%; border: none; }
+
+  /* Floating Button - Top Left */
+  #prediction-floating-btn {
+      position: fixed; top: 20px; left: 20px; width: 40px; height: 40px;
+      background: url('https://i.ibb.co.com/zhfLWg6q/IMG-20260128-224115-137.jpg');
+      background-size: cover; background-position: center;
+      border-radius: 50%; z-index: 9999; border: 2px solid #ff0000;
+      box-shadow: 0 0 10px rgba(255, 0, 0, 0.6); touch-action: none;
+  }
+
+  #prediction-box {
+      display: none; position: absolute; top: 80px; left: 50%; transform: translateX(-50%); 
+      width: 190px; background: #000; border-radius: 12px; padding-bottom: 12px;
+      text-align: center; z-index: 10000; border: 2px solid #ff0000;
+      box-shadow: 0 0 40px rgba(0,0,0,1); touch-action: none; overflow: hidden;
+  }
+
+  .profile-section { width: 100%; display: flex; justify-content: center; margin-top: 10px; margin-bottom: 6px; }
+  .profile-img { width: 38px; height: 38px; border-radius: 50%; border: 1.5px solid #ff0000; object-fit: cover; }
+  #header-area { position: relative; width: 100%; height: 35px; background: #000; display: flex; justify-content: center; align-items: center; border-bottom: 1.2px solid #ff0000; gap: 4px; overflow: hidden; }
+  #particles-inside { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; }
+  .title { position: relative; z-index: 2; color: #ff0000; font-family: 'Orbitron', sans-serif; font-size: 11px; font-weight: bold; text-shadow: 0 0 8px #ff0000; }
+  .verified-icon { width: 11px; height: 11px; position: relative; z-index: 2; object-fit: contain; }
+  .period-box { border-bottom: 1px solid #ff0000; padding: 4px; background: rgba(255, 255, 255, 0.05); margin-bottom: 8px; }
+  .period-text { font-size: 9px; font-weight: bold; color: white; }
+  .green-label { color: #00ff00; } 
+  .white-num { color: #fff; }
+  .info-row { margin: 3px 12px; padding: 5px; border: 1px solid #333; border-radius: 4px; display: flex; justify-content: space-between; align-items: center; background: #050505; }
+  .info-label { color: #888; font-size: 8px; font-weight: bold; }
+  .info-value { font-weight: bold; font-family: 'Orbitron', sans-serif; font-size: 10px; }
+  #output { color: #ffffff; text-shadow: 0 0 8px #ff0000, 0 0 12px #ff0000; }
+  #timer-display { color: #ff0000; }
+  .telegram-btn-main { display: flex; align-items: center; justify-content: center; margin: 10px auto 0; width: 70%; padding: 5px; background: linear-gradient(145deg, #4b0000, #000000); color: #ffffff; border-radius: 4px; text-decoration: none; font-size: 8px; font-weight: bold; font-family: 'Orbitron', sans-serif; border: 1px solid #7a0000; transition: 0.2s; text-transform: uppercase; gap: 5px; }
+  .tg-logo { width: 12px; height: 12px; border-radius: 50%; }
+  .close-btn { position: absolute; top: 2px; right: 8px; color: #ff0000; font-size: 16px; cursor: pointer; z-index: 100; }
+</style>
+</head>
+<body>
+
+<div id="login-section">
+    <div id="loginBox">
+        <div class="inner-login">
+            <div id="particles-js"></div>
+            <div class="content-wrapper">
+                <div class="logo-circle"><img src="https://i.ibb.co.com/zhfLWg6q/IMG-20260128-224115-137.jpg" alt="Logo"></div>
+                <div class="login-title">𝙋𝙊𝙇𝘼𝙎𝙃 𓊈𝟏𝐗™𝙇𝙀𝘼𝘿𝙀𝙍𓊉</div>
+                <input id="pwd" type="password" placeholder="ENTER KEY">
+                <div id="msg"></div>
+                <button class="btn login-btn" onclick="login()">LOGIN NOW</button>
+                <a href="https://t.me/+QjaWJ1svpbY0NWVl" target="_blank" class="btn telegram-btn-login">JOIN TELEGRAM</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="mainInterface">
+    <div id="site-container">
+        <iframe src="https://dkwin9.com/#/register?invitationCode=68154100797"></iframe>
+    </div>
+    <div id="prediction-floating-btn"></div>
+    <div id="prediction-box">
+        <div class="close-btn" id="close-btn">×</div>
+        <div class="profile-section">
+            <img src="https://i.ibb.co.com/zhfLWg6q/IMG-20260128-224115-137.jpg" alt="Profile" class="profile-img">
+        </div>
+        <div id="header-area">
+            <div id="particles-inside"></div>
+            <div class="title">AI PREDICTION</div>
+            <img src="https://i.ibb.co.com/JWDHPKbn/IMG-20260128-230523-996.jpg" alt="Verified" class="verified-icon">
+        </div>
+        <div class="period-box">
+            <div class="period-text"><span class="green-label">PERIOD:</span> <span id="period-display" class="white-num">LOADING...</span></div>
+        </div>
+        <div class="info-row">
+            <span class="info-label">SHOW RESULT :</span>
+            <span id="output" class="info-value">WAIT</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">TIMER :</span>
+            <span id="timer-display" class="info-value">--s</span>
+        </div>
+        <a href="https://t.me/+QjaWJ1svpbY0NWVl" target="_blank" class="telegram-btn-main">
+            <img src="https://i.ibb.co.com/B5ZQMv3W/telegram-icon-488108-1.jpg" class="tg-logo" alt="TG">
+            JOIN TELEGRAM
+        </a>
+    </div>
+</div>
+
+<div id="pred-logic-hidden" style="display: none;"></div>
+
+<script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+<script>
+function login(){
+  const userKey = document.getElementById('pwd').value;
+  const msg = document.getElementById('msg');
+  if(userKey === "Polash vai"){
+    msg.style.color = "#00ff00";
+    msg.innerHTML = "SUCCESS!";
+    setTimeout(() => {
+        document.getElementById('login-section').style.display = 'none';
+        document.getElementById('mainInterface').style.display = 'block';
+        initMainParticles();
+        startRealTimeAPI(); // Calling the integrated logic
+    }, 1000);
+  } else {
+    msg.style.color = "#ff0000";
+    msg.innerHTML = "WRONG KEY!";
+  }
+}
+
+particlesJS("particles-js", { "particles": { "number": { "value": 50, "density": { "enable": true, "value_area": 200 } }, "color": { "value": "#ff0000" }, "opacity": { "value": 0.5 }, "size": { "value": 2 }, "line_linked": { "enable": true, "distance": 80, "color": "#ff0000", "opacity": 0.3, "width": 1 }, "move": { "enable": true, "speed": 2 } } });
+
+function initMainParticles() { particlesJS('particles-inside', { "particles": { "number": { "value": 25 }, "color": { "value": "#ff0000" }, "opacity": { "value": 0.5 }, "size": { "value": 1 }, "line_linked": { "enable": true, "distance": 35, "color": "#ff0000", "opacity": 0.3 }, "move": { "enable": true, "speed": 1 } } }); }
+
+// INTEGRATED PREDICTION LOGIC START
+const HISTORY_API = 'https://draw.ar-lottery01.com/WinGo/WinGo_30S/GetHistoryIssuePage.json';
+const TARGET_PERIOD = "20260201100051388"; 
+const outputDisplay = document.getElementById("output");
+const periodDisplay = document.getElementById("period-display");
+const timerDisplay = document.getElementById("timer-display");
+
+function startRealTimeAPI() {
+    setInterval(() => {
+        let now = new Date();
+        let seconds = now.getSeconds();
+        let remainingSeconds = 30 - (seconds % 30);
+        timerDisplay.textContent = (remainingSeconds < 10 ? "0" : "") + remainingSeconds + "s";
+        
+        if (remainingSeconds === 1) {
+            setTimeout(loadAndPredict, 1500); 
+        }
+    }, 1000);
+    loadAndPredict(); 
+}
+
+async function loadAndPredict() {
+  try {
+    const res = await fetch(HISTORY_API + '?ts=' + Date.now());
+    const data = await res.json();
+    const newList = data.data.list;
+
+    let savedHistory = JSON.parse(localStorage.getItem('wingo_history')) || [];
+    
+    newList.forEach(item => {
+        if (BigInt(item.issueNumber) >= BigInt(TARGET_PERIOD)) {
+            if (!savedHistory.find(s => s.issueNumber === item.issueNumber)) { 
+                savedHistory.push(item); 
+            }
+        }
+    });
+
+    savedHistory = savedHistory.filter(item => BigInt(item.issueNumber) >= BigInt(TARGET_PERIOD));
+    savedHistory.sort((a, b) => BigInt(b.issueNumber) > BigInt(a.issueNumber) ? 1 : -1);
+    localStorage.setItem('wingo_history', JSON.stringify(savedHistory));
+
+    if (savedHistory.length > 0) {
+        const lastP = savedHistory[0].issueNumber;
+        const lastNum = savedHistory[0].number;
+        
+        // Update Main UI Period
+        periodDisplay.textContent = (BigInt(lastP) + 1n).toString();
+
+        let finalPred = "WAITING...";
+        for (let i = 1; i < savedHistory.length - 1; i++) {
+            if (savedHistory[i].number === lastNum) {
+                const nextResultNum = parseInt(savedHistory[i-1].number);
+                finalPred = nextResultNum >= 5 ? "BIG" : "SMALL";
+                break; 
+            }
+        }
+        
+        if(finalPred === "WAITING...") {
+             finalPred = parseInt(lastNum) >= 5 ? "SMALL" : "BIG";
+        }
+
+        // Update Main UI Output
+        outputDisplay.style.color = "#ffeb3b";
+        outputDisplay.innerText = "ANALYZING...";
+        setTimeout(() => {
+            outputDisplay.style.color = "#ffffff";
+            outputDisplay.innerText = finalPred;
+        }, 1000);
+    }
+
+  } catch (e) { 
+      outputDisplay.innerText = "ERROR";
+  }
+}
+// INTEGRATED PREDICTION LOGIC END
+
+const mainBtn = document.getElementById("prediction-floating-btn");
+const mainBox = document.getElementById("prediction-box");
+const mainCloseBtn = document.getElementById("close-btn");
+mainBtn.onclick = () => { mainBox.style.display = "block"; mainBtn.style.display = "none"; };
+mainCloseBtn.onclick = (e) => { e.stopPropagation(); mainBox.style.display = "none"; mainBtn.style.display = "block"; };
+
+function makeDragable(el) {
+    let offsetX, offsetY;
+    el.addEventListener('touchstart', (e) => { const touch = e.touches[0]; offsetX = touch.clientX - el.offsetLeft; offsetY = touch.clientY - el.offsetTop; }, {passive: false});
+    el.addEventListener('touchmove', (e) => { e.preventDefault(); const touch = e.touches[0]; el.style.left = (touch.clientX - offsetX) + 'px'; el.style.top = (touch.clientY - offsetY) + 'px'; el.style.bottom = 'auto'; el.style.right = 'auto'; }, {passive: false});
+}
+makeDragable(mainBtn);
+makeDragable(mainBox);
+</script>
+</body>
+</html>
